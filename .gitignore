@@ -6,3 +6,10 @@ mlflow.db
 mlruns/
 model/
 /model
+logs/
+reports/
+.env
+.ruff_cache/
+htmlcov/
+.coverage
+.DS_Store

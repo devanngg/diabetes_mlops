@@ -1,7 +1,7 @@
-pytest
-httpx
+-r requirements.txt
 dvc[s3]
 ruff
 pytest
 pytest-cov
+httpx
 pyyaml

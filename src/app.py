@@ -78,7 +78,11 @@ app = FastAPI(title="Diabetes Prediction API", lifespan=lifespan)
 
 @app.get("/health")
 def health_check():
-    return {"status": "healthy", "model_source": MODEL_DIR}
+    return {
+        "status": "healthy",
+        "model_source": MODEL_DIR,
+        "version": os.environ.get("APP_VERSION", "dev"),
+    }
 
 
 @app.get("/model-info")

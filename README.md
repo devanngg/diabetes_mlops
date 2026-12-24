@@ -49,9 +49,9 @@ Run every command from the project root.
    python -m venv venv
    venv\Scripts\activate
    ```
-2. Install dependencies. DVC is a dev tool, so it is not in either requirements file:
+2. Install dependencies. DVC with S3 support is a dev tool, so it is listed in `requirements-dev.txt`:
    ```
-   python -m pip install -r requirements-dev.txt dvc
+   python -m pip install -r requirements-dev.txt
    ```
 3. Download the dataset:
    ```
@@ -158,7 +158,19 @@ cd diabetes_mlops
 dvc pull
 ```
 
-The remote is currently a local folder (`D:\dvc-remote`, set in `.dvc/config`), so `dvc pull` only works on the machine that holds it. It will be replaced with a cloud remote before CI/CD is added.
+### Cloud remote (Backblaze B2)
+
+The DVC remote is a private Backblaze B2 bucket (`s3://diabetes-mlops-dvc`, endpoint `https://s3.us-west-004.backblazeb2.com`), configured in `.dvc/config`. Only the endpoint, region and bucket name are committed; the credentials are never.
+
+To pull on a new machine, add your B2 Application Key (scoped to the bucket, Read and Write) locally:
+
+```
+dvc remote modify --local b2 access_key_id <keyID>
+dvc remote modify --local b2 secret_access_key <applicationKey>
+dvc pull
+```
+
+The keys are written to `.dvc/config.local`, which is already git-ignored. In GitHub Actions the same two values come from the `B2_KEY_ID` and `B2_APP_KEY` repository secrets, which the `test` job writes locally with `dvc remote modify --local` before running `dvc pull`.
 
 ## Run the tests
 
