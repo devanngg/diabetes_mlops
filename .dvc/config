@@ -1,4 +1,9 @@
 [core]
-    remote = localstore
-['remote "localstore"']
-    url = D:\dvc-remote
+    remote = b2
+
+
+
+['remote "b2"']
+url = s3://diabetes-mlops-dvc
+endpointurl = https://s3.us-west-004.backblazeb2.com
+
