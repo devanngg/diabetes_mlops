@@ -32,8 +32,15 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 COLUMN_NAMES = [
-    "Pregnancies", "Glucose", "BloodPressure", "SkinThickness",
-    "Insulin", "BMI", "DiabetesPedigreeFunction", "Age", "Outcome",
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age",
+    "Outcome",
 ]
 METRIC_NAMES = ["accuracy", "precision", "recall", "f1", "roc_auc"]
 THRESHOLDS = np.round(np.arange(0.10, 0.901, 0.05), 2)
@@ -73,7 +80,9 @@ def validate_config(cfg):
         raise ValueError(f"selection.metric must be one of {METRIC_NAMES}, got '{metric}'")
     unknown = [name for name in cfg["models"] if name not in MODEL_CLASSES]
     if unknown:
-        raise ValueError(f"Unknown model(s) in params.yaml: {unknown}. Allowed: {list(MODEL_CLASSES)}")
+        raise ValueError(
+            f"Unknown model(s) in params.yaml: {unknown}. Allowed: {list(MODEL_CLASSES)}"
+        )
     tuning = cfg.get("tuning", {})
     if tuning.get("enabled"):
         spaces = tuning.get("search_spaces", {})
@@ -124,12 +133,14 @@ def threshold_table(y_true, proba, thresholds):
     rows = []
     for t in thresholds:
         pred = (np.asarray(proba) >= t).astype(int)
-        rows.append({
-            "threshold": round(float(t), 2),
-            "precision": round(float(precision_score(y_true, pred, zero_division=0)), 4),
-            "recall": round(float(recall_score(y_true, pred, zero_division=0)), 4),
-            "f1": round(float(f1_score(y_true, pred, zero_division=0)), 4),
-        })
+        rows.append(
+            {
+                "threshold": round(float(t), 2),
+                "precision": round(float(precision_score(y_true, pred, zero_division=0)), 4),
+                "recall": round(float(recall_score(y_true, pred, zero_division=0)), 4),
+                "f1": round(float(f1_score(y_true, pred, zero_division=0)), 4),
+            }
+        )
     return rows
 
 
@@ -223,9 +234,7 @@ def main():
 
     X_train, X_test, y_train, y_test = load_split(cfg)
     if use_imputation:
-        X_train, X_test = impute_zeros(
-            X_train, X_test, cfg["data"]["zero_invalid_columns"]
-        )
+        X_train, X_test = impute_zeros(X_train, X_test, cfg["data"]["zero_invalid_columns"])
 
     # ---------------- Train and evaluate every candidate ----------------
     results = {}
@@ -277,7 +286,10 @@ def main():
 
     # ---------------- Compare and pick the winner ----------------
     kind = "nested CV" if tuning_on else "CV"
-    print(f"\n=== Model comparison ({n_splits}-fold {kind} on train split; test split for reference) ===")
+    print(
+        f"\n=== Model comparison ({n_splits}-fold {kind} on train split; "
+        "test split for reference) ==="
+    )
     for name, res in results.items():
         cv, t = res["cv"], res["test"]
         print(
@@ -318,7 +330,10 @@ def main():
     print("threshold  precision  recall     f1")
     for r in rows:
         marker = "  <-- chosen" if r["threshold"] == chosen["threshold"] else ""
-        print(f"{r['threshold']:>9.2f}  {r['precision']:>9.3f}  {r['recall']:>6.3f}  {r['f1']:>5.3f}{marker}")
+        print(
+            f"{r['threshold']:>9.2f}  {r['precision']:>9.3f}  "
+            f"{r['recall']:>6.3f}  {r['f1']:>5.3f}{marker}"
+        )
     note = "" if reached else " (target NOT reached; showing the best recall available)"
     print(f"\nTarget recall {target_recall}: chosen threshold {chosen['threshold']:.2f}{note}")
     print(

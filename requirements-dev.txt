@@ -1,2 +1,7 @@
 pytest
 httpx
+dvc[s3]
+ruff
+pytest
+pytest-cov
+pyyaml

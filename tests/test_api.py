@@ -9,12 +9,24 @@ pytestmark = pytest.mark.skipif(
 )
 
 HIGH_RISK = {
-    "Pregnancies": 6, "Glucose": 148, "BloodPressure": 72, "SkinThickness": 35,
-    "Insulin": 0, "BMI": 33.6, "DiabetesPedigreeFunction": 0.627, "Age": 50,
+    "Pregnancies": 6,
+    "Glucose": 148,
+    "BloodPressure": 72,
+    "SkinThickness": 35,
+    "Insulin": 0,
+    "BMI": 33.6,
+    "DiabetesPedigreeFunction": 0.627,
+    "Age": 50,
 }
 LOW_RISK = {
-    "Pregnancies": 1, "Glucose": 85, "BloodPressure": 66, "SkinThickness": 29,
-    "Insulin": 0, "BMI": 26.6, "DiabetesPedigreeFunction": 0.351, "Age": 31,
+    "Pregnancies": 1,
+    "Glucose": 85,
+    "BloodPressure": 66,
+    "SkinThickness": 29,
+    "Insulin": 0,
+    "BMI": 26.6,
+    "DiabetesPedigreeFunction": 0.351,
+    "Age": 31,
 }
 
 
@@ -61,9 +73,16 @@ def test_predict_rejects_non_numeric_value(client):
     assert response.status_code == 422
 
 
-@pytest.mark.parametrize("field, value", [
-    ("Age", 500), ("Age", 0), ("Glucose", -5), ("BMI", 120), ("BloodPressure", 250),
-])
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ("Age", 500),
+        ("Age", 0),
+        ("Glucose", -5),
+        ("BMI", 120),
+        ("BloodPressure", 250),
+    ],
+)
 def test_predict_rejects_out_of_range_values(client, field, value):
     response = client.post("/predict", json={**HIGH_RISK, field: value})
     assert response.status_code == 422

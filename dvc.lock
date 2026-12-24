@@ -5,12 +5,12 @@ stages:
     deps:
     - path: data/diabetes.csv
       hash: md5
-      md5: 994dc09d2fe9a1cf88d0f01622b8e9f3
-      size: 24143
+      md5: 4b890313fe22f1f5629382ab7a06dd07
+      size: 23375
     - path: src/train.py
       hash: md5
-      md5: 034309884687da23cf01040cdf1930de
-      size: 16131
+      md5: 6463b08d5da8190fc4bd5ad1ff49da61
+      size: 15723
     params:
       params.yaml:
         cv:
@@ -109,10 +109,10 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: c455b3cc6d3fca5103eaa250bcebf3af
-      size: 3645
+      md5: 5bec68de96c9568b09b909b80f58ffaf
+      size: 3477
     - path: model
       hash: md5
-      md5: fc1e5743592e7b29fe114a0882dd0463.dir
-      size: 4155
+      md5: 12c68777523fcd627aab1f7462a4b36c.dir
+      size: 4058
       nfiles: 8

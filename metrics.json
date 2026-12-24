@@ -3,7 +3,7 @@
   "selection_metric": "f1",
   "selection_basis": "nested_cv_mean",
   "tuned": true,
-  "registered_version": 2,
+  "registered_version": 1,
   "use_imputation": false,
   "best": {
     "cv": {
@@ -42,17 +42,17 @@
     "random_forest": {
       "cv": {
         "accuracy": 0.7655,
-        "precision": 0.6832,
-        "recall": 0.6063,
-        "f1": 0.6391,
-        "roc_auc": 0.8284
+        "precision": 0.6809,
+        "recall": 0.6111,
+        "f1": 0.6408,
+        "roc_auc": 0.8274
       },
       "cv_std": {
         "accuracy": 0.0336,
-        "precision": 0.051,
-        "recall": 0.0949,
-        "f1": 0.0649,
-        "roc_auc": 0.0279
+        "precision": 0.0494,
+        "recall": 0.096,
+        "f1": 0.0657,
+        "roc_auc": 0.0276
       },
       "test": {
         "accuracy": 0.7338,
@@ -76,29 +76,29 @@
     },
     "gradient_boosting": {
       "cv": {
-        "accuracy": 0.759,
-        "precision": 0.6769,
-        "recall": 0.6109,
-        "f1": 0.6366,
-        "roc_auc": 0.8387
+        "accuracy": 0.7672,
+        "precision": 0.6751,
+        "recall": 0.6439,
+        "f1": 0.6561,
+        "roc_auc": 0.8319
       },
       "cv_std": {
-        "accuracy": 0.0293,
-        "precision": 0.0765,
-        "recall": 0.0788,
-        "f1": 0.0412,
-        "roc_auc": 0.0245
+        "accuracy": 0.0233,
+        "precision": 0.0433,
+        "recall": 0.0718,
+        "f1": 0.0392,
+        "roc_auc": 0.0272
       },
       "test": {
-        "accuracy": 0.7468,
-        "precision": 0.6333,
+        "accuracy": 0.7403,
+        "precision": 0.623,
         "recall": 0.6909,
-        "f1": 0.6609,
-        "roc_auc": 0.8086
+        "f1": 0.6552,
+        "roc_auc": 0.8079
       },
       "confusion_matrix": {
-        "tn": 77,
-        "fp": 22,
+        "tn": 76,
+        "fp": 23,
         "fn": 17,
         "tp": 38
       },

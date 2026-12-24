@@ -1,0 +1,5 @@
+evidently==0.7.23
+scipy
+pandas
+pyyaml
+httpx

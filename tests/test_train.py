@@ -26,9 +26,9 @@ def test_impute_zeros_uses_train_median_and_leaves_inputs_alone():
     tr, te = impute_zeros(X_train, X_test, ["Glucose"])
 
     assert tr["Glucose"].tolist() == [110.0, 100.0, 120.0]  # median of 100 and 120
-    assert te["Glucose"].tolist() == [110.0, 90.0]          # test uses TRAIN median
-    assert tr["Age"].tolist() == [30, 40, 50]               # other columns untouched
-    assert X_train.loc[0, "Glucose"] == 0                   # originals not modified
+    assert te["Glucose"].tolist() == [110.0, 90.0]  # test uses TRAIN median
+    assert tr["Age"].tolist() == [30, 40, 50]  # other columns untouched
+    assert X_train.loc[0, "Glucose"] == 0  # originals not modified
 
 
 def test_pick_winner_uses_cv_mean():
@@ -45,7 +45,6 @@ def test_validate_config_rejects_unknown_metric():
         validate_config(cfg)
 
 
-
 def test_logistic_regression_is_a_scaled_pipeline():
     model = MODEL_CLASSES["logistic_regression"](C=1.0, max_iter=100)
     assert model.steps[0][0] == "scaler"
@@ -59,7 +58,6 @@ def test_every_model_can_fit_and_predict_proba():
         model = build()
         model.fit(X, y)
         assert model.predict_proba(X).shape == (8, 2), name
-
 
 
 def test_search_space_for_prefixes_pipeline_params():
@@ -83,7 +81,6 @@ def test_validate_config_requires_search_space_when_tuning():
     }
     with pytest.raises(ValueError):
         validate_config(cfg)
-
 
 
 def test_choose_threshold_picks_highest_precision_meeting_target():
@@ -129,7 +126,12 @@ def test_register_winner_creates_version_and_alias(tmp_path, monkeypatch):
         pass
 
     version = register_winner(
-        client, "test-model", "champion", model, run.info.run_id, X.iloc[:1],
+        client,
+        "test-model",
+        "champion",
+        model,
+        run.info.run_id,
+        X.iloc[:1],
         {"model": "logistic_regression"},
     )
 

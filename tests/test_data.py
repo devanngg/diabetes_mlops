@@ -19,7 +19,14 @@ def test_dataset_shape():
 def test_dataset_columns_and_target():
     df = pd.read_csv(DATA_PATH)
     assert list(df.columns) == [
-        "Pregnancies", "Glucose", "BloodPressure", "SkinThickness",
-        "Insulin", "BMI", "DiabetesPedigreeFunction", "Age", "Outcome",
+        "Pregnancies",
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age",
+        "Outcome",
     ]
     assert set(df["Outcome"].unique()) == {0, 1}
