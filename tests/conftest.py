@@ -13,4 +13,7 @@ def require_artifacts_in_ci():
         return
     missing = [str(path) for path in REQUIRED_ARTIFACTS if not path.exists()]
     if missing:
-        pytest.fail(f"REQUIRE_ARTIFACTS=1 but required artifacts are missing: {missing}")
+        pytest.fail(f"REQUIRE_ARTIFACTS=1 but required artifacts are missing: {missing}"
+        "dvc pull did not restore the pipeline outputs",
+        returncode=1,
+        )
